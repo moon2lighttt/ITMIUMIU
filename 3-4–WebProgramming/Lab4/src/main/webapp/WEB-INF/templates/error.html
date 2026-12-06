@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Ошибка</title>
+    </head>
+    <body>
+
+        <h1>Произошла ошибка</h1>
+
+        <p>
+            Сообщение:
+            <span th:text="${errorMessage}">Описание ошибки</span>
+        </p>
+
+        <p>
+            Код ошибки:
+            <span th:text="${statusCode}">400</span>
+        </p>
+
+        <p>
+            URI:
+            <span th:text="${requestURI}">/lab4/check</span>
+        </p>
+
+        <a th:href="@{/}">Вернуться к проверке точек</a> <br>
+        <a th:href="@{/statistics}">Перейти к статистике</a>
+
+    </body>
+</html>

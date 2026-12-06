@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Лабораторная работа №4</title>
+
+    <audio id="audioOnHit" th:src="@{/resources/audio/audioOnHit.mp3}"></audio>
+    <audio
+      id="audioOnLose"
+      th:src="@{/resources/audio/audioOnMiss.mp3}"
+    ></audio>
+    <audio
+      id="audioOnInvalidInput"
+      th:src="@{/resources/audio/audioOnInvalidData.mp3}"
+    ></audio>
+    <audio
+      id="audioOnClear"
+      th:src="@{/resources/audio/audioOnClear.mp3}"
+    ></audio>
+
+    <script type="module" th:src="@{/resources/js/main.js}"></script>
+
+    <!--Стилизация внутри веб-документа-->
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}" />
+  </head>
+
+  <body>
+    <form id="point-form" th:action="@{/check}" method="POST"></form>
+
+    <table class="outer-table">
+      <tr>
+        <td class="side-cell">
+          <a th:href="@{/statistics}"
+            ><img th:src="@{/resources/media/LogoITMO.png}" alt="Контора"
+          /></a>
+          <video
+            id="left"
+            th:src="@{/resources/media/binance.mp4}"
+            loop
+            muted
+            playsinline
+            autoplay
+            alt="Бинанс контора"
+          ></video>
+          <a href="https://contract.gosuslugi.ru/"
+            ><img
+              th:src="@{resources/media/YandexPicture.jpg}"
+              alt="Реклама Яндекс"
+          /></a>
+        </td>
+
+        <td class="center-cell">
+          <!--Табличная вёрстка моего веб-сайта-->
+          <table
+            border="1"
+            cellspacing="1"
+            cellpadding="5"
+            style="max-width: 2000px; min-width: 500px; table-layout: fixed"
+          >
+            <!--Шапка сайта с указанием всего нужного-->
+            <tr>
+              <th class="top-header" colspan="6">
+                <div class="th-inner">
+                  <span>ФИО: Крамарь Михаил Романович</span>
+                  <div class="right-side">
+                    <span>Группа: P3213 | Вариант: 14</span>
+                    <input
+                      type="range"
+                      id="volume"
+                      min="0"
+                      max="2"
+                      value="1"
+                      step="0.01"
+                      maxlength="2"
+                    />
+                    <button id="sound-button">
+                      <img
+                        th:src="@{/resources/media/sound.png}"
+                        class="button-icon"
+                        alt="Звук"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </th>
+            </tr>
+
+            <tr>
+              <th class="header" width="65%" colspan="4">Область координат</th>
+              <th class="header" width="35%" colspan="2">Параметры</th>
+            </tr>
+
+            <!--Ряд ячеек, содержащий Canvas-->
+            <tr>
+              <td rowspan="5" colspan="4" class="canvas-container">
+                <canvas id="MyFirstCanvas" width="540" height="540"> </canvas>
+              </td>
+            </tr>
+
+            <tr>
+              <td id="x-field-data" colspan="2">
+                <label class="x-label">
+                  <b>Изменение X:</b>
+                </label>
+
+                <div id="x-buttons">
+                  <button type="button" class="x-button" value="-3">-3</button>
+                  <button type="button" class="x-button" value="-2">-2</button>
+                  <button type="button" class="x-button" value="-1">-1</button>
+                  <button type="button" class="x-button" value="0">0</button>
+                  <button type="button" class="x-button" value="1">1</button>
+                  <button type="button" class="x-button" value="2">2</button>
+                  <button type="button" class="x-button" value="3">3</button>
+                  <button type="button" class="x-button" value="4">4</button>
+                  <button type="button" class="x-button" value="5">5</button>
+                </div>
+
+                <!-- Блок для отображения ошибок при валидации-->
+                <div id="x-error" class="error-message"></div>
+              </td>
+            </tr>
+
+            <!--Ряд с полем для ввода координаты Y-->
+            <tr>
+              <td id="y-field-data" colspan="2">
+                <label class="y-label"> <b>Изменение Y (-5...3):</b> </label
+                ><br />
+
+                <input
+                  type="text"
+                  id="y-field"
+                  name="y"
+                  placeholder="Вещественное число от -5 до 3"
+                  maxlength="10"
+                  style="width: 75%"
+                  form="point-form"
+                />
+
+                <div id="y-error" class="error-message"></div>
+              </td>
+            </tr>
+
+            <!--Ряд с полем для ввода значения R-->
+            <tr>
+              <td id="r-button-group-data" colspan="2">
+                <label for="r-buttons" class="r-label">
+                  <b>Изменение R:</b>
+                </label>
+
+                <div id="r-buttons">
+                  <input
+                    type="radio"
+                    id="r-btn-1"
+                    name="r"
+                    form="point-form"
+                    value="1"
+                  />1
+                  <input
+                    type="radio"
+                    id="r-btn-2"
+                    name="r"
+                    form="point-form"
+                    value="2"
+                  />2
+                  <input
+                    type="radio"
+                    id="r-btn-3"
+                    name="r"
+                    form="point-form"
+                    value="3"
+                  />3
+                  <input
+                    type="radio"
+                    id="r-btn-4"
+                    name="r"
+                    form="point-form"
+                    value="4"
+                  />4
+                  <input
+                    type="radio"
+                    id="r-btn-5"
+                    name="r"
+                    form="point-form"
+                    value="5"
+                  />5
+                </div>
+                <div id="r-error" class="error-message"></div>
+              </td>
+            </tr>
+
+            <!--Кнопка отправить резы и очистить историю-->
+            <tr>
+              <td id="submit-button-data" colspan="2">
+                <input
+                  type="submit"
+                  id="submit-button"
+                  form="point-form"
+                  value="Отправить"
+                />
+                <input
+                  type="button"
+                  id="clear-button"
+                  value="Очистить историю"
+                />
+                <div id="server-error" class="error-message"></div>
+              </td>
+            </tr>
+
+            <!--Заголовок таблицы результатов-->
+            <tr>
+              <th class="header" colspan="6">Таблица результатов</th>
+            </tr>
+
+            <!--Ряд с подписью результатов-->
+            <tr class="result-labels">
+              <td>Значение X</td>
+              <td>Значение Y</td>
+              <td>Значение R</td>
+              <td>Результат</td>
+              <td>Время отправки</td>
+              <td>Время выполнения</td>
+            </tr>
+
+            <!--Результаты-->
+            <tbody id="result-table-body">
+              <tr
+                class="results-row"
+                th:each="record: ${records}"
+                th:attr="
+                                data-x=${record.x},
+                                data-y=${record.y},
+                                data-r=${record.r},
+                                data-hit=${record.isHit},
+                                data-timestamp=${record.currentTime}"
+              >
+                <td th:text="${record.x}"></td>
+                <td th:text="${record.y}"></td>
+                <td th:text="${record.r}"></td>
+
+                <td
+                  th:class="${record.isHit} ? 'hit' : 'miss'"
+                  th:text="${record.isHit} ? 'Попадание' : 'Промах'"
+                ></td>
+
+                <td
+                  class="timestamp"
+                  th:attr="data-timestamp=${record.currentTime}"
+                ></td>
+
+                <td th:text="${record.executionTime + ' мс'}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+
+        <td class="side-cell">
+          <video
+            id="right"
+            th:src="@{/resources/media/subway_mixed.mp4}"
+            loop
+            muted
+            playsinline
+            autoplay
+            alt="Subway Serfers"
+          ></video>
+          <a href="https://xn--80advebqectngd.xn--p1ai/"
+            ><img th:src="@{/resources/media/RightPicture.jpeg}" alt="RightAd"
+          /></a>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

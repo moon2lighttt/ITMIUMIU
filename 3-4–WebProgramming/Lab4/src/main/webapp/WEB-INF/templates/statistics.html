@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <script type="module" th:src="@{resources/js/statistics.js}"></script>
+
+        <title>Общая статистика</title>
+    </head>
+    <body>
+
+        <h1>Общая статистика</h1>
+
+        <nav>
+            <a th:href="@{/}">
+                Перейти к основной странице
+            </a>
+        </nav>
+
+        <section>
+            <h2>Состояние системы</h2>
+
+            <p>
+                Всего точек отправлено:
+                <span th:text="${statistics.totalCount}">0</span>
+            </p>
+
+            <p>
+                Всего попаданий:
+                <span th:text="${statistics.hitCount}">0</span>
+            </p>
+
+            <p>
+                Всего промахов:
+                <span th:text="${statistics.missCount}">0</span>
+            </p>
+
+            <p>
+                Последняя очистка:
+                <span th:text="${lastClearDate}">Неизвестно</span>
+            </p>
+        </section>
+
+        <section>
+            <h2>Управление состоянием</h2>
+
+            <button type="button" id="openModalWindow">Очистить состояние</button>
+        </section>
+
+        <div id="confirmModalWindow" hidden>
+            <div>
+                <h2>Подтверждение очистки</h2>
+
+                <p>
+                    Вы точно хотите удалить все записи из системы?<br>
+                    Это действие нельзя отменить.
+                </p>
+
+                <form th:action="@{/statistics/clear}" method="post">
+                    <button type="submit">Да, очистить</button>
+                </form>
+
+                <br>
+
+                <button type="button" id="closeModalWindow">Отмена!!!</button>
+            </div>
+        </div>
+
+    </body>
+</html>

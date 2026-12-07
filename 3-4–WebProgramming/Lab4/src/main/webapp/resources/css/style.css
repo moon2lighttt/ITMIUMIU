@@ -336,21 +336,21 @@ input[type="radio"]:checked {
 }
 
 .x-button {
-  padding: 4%;
+  padding: 5%;
   margin: 1%;
   font-size: 15px;
   cursor: pointer;
   background-color: #e0e0e0;
   color: #000000d9;
-  border: solid rgb(46, 77, 84);
+  border: solid rgb(27, 41, 44);
   border-radius: 20%;
 }
 
 .x-button:hover {
-  background-color: #cfd8da;
+  background-color: #c1cacc;
 }
 
 .x-button.active {
-  background-color: #48575b;
+  background-color: #445155;
   color: #fff;
 }
